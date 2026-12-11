@@ -258,9 +258,11 @@ footer .brand b{color:#fff}
 
 /* ---------- RESPONSIVE ---------- */
 @media (max-width:920px){
-  .links{position:fixed;inset:0 0 0 auto;width:min(320px,82vw);flex-direction:column;align-items:flex-start;justify-content:center;padding:40px;gap:24px;background:var(--navy);transform:translateX(100%);transition:transform .4s}
+  .links{position:fixed;inset:0 0 0 auto;width:min(320px,82vw);flex-direction:column;align-items:flex-start;justify-content:flex-start;padding:100px 40px 40px;gap:24px;background:var(--navy);overflow-y:auto;transform:translateX(100%);transition:transform .4s;z-index:1}
   .links a{font-size:1.2rem}
   nav.open .links{transform:none}
+  .nav-backdrop{display:none;position:fixed;inset:0;z-index:0;border:0;background:rgba(7,13,42,.68);cursor:pointer}
+  nav.open .nav-backdrop{display:block}
   .burger{display:block;z-index:2}
   .about-grid,.c-grid,.evt,.evt.rev{grid-template-columns:1fr}
   .evt.rev .evt-img{order:0}

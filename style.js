@@ -32,8 +32,12 @@ const onScroll=()=>{nav.classList.toggle('solid',scrollY>60);
   let cur='';document.querySelectorAll('section[id]').forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.4)cur=s.id});
   document.querySelectorAll('.links a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));};
 addEventListener('scroll',onScroll,{passive:true});onScroll();
-document.getElementById('burger').onclick=()=>nav.classList.toggle('open');
-document.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+const burger=document.getElementById('burger');
+function closeNav(){nav.classList.remove('open');burger.setAttribute('aria-expanded','false')}
+burger.onclick=()=>{const open=nav.classList.toggle('open');burger.setAttribute('aria-expanded',String(open))};
+document.getElementById('navBackdrop').onclick=closeNav;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeNav()});
+document.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',closeNav));
 
 /* ---------- hero slideshow ---------- */
 const sl=[...document.querySelectorAll('#slides img')],dots=document.getElementById('dots');let si=0,st;
